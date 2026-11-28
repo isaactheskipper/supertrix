@@ -74,7 +74,7 @@ for (const slug of slugs) {
 {
   const { page } = await open(`${BASE}/services`, 1440, 900);
   await page.evaluate(() => document.querySelector('.cap-row__link')?.click());
-  await new Promise((r) => setTimeout(r, 900));
+  await page.waitForFunction(() => location.pathname.startsWith('/services/') && !!document.querySelector('h1'), { timeout: 15000 });
   report.serviceNavigation = { url: page.url().replace(BASE, ''), h1: await page.$eval('h1', (e) => e.innerText.trim()) };
   await page.close();
 }
@@ -96,6 +96,7 @@ for (const width of [320, 375, 390]) {
   await page.type('#name', 'Test');
   const zoomed = await page.evaluate(() => window.visualViewport ? window.visualViewport.scale : 1);
   await page.evaluate(() => document.querySelector('.concierge-launcher')?.click());
+  await page.waitForSelector('.concierge__composer textarea', { timeout: 15000 });
   await new Promise((r) => setTimeout(r, 500));
   await page.screenshot({ path: path.join(OUT, `${width}-chat-input.png`) });
   const chatFont = await page.$eval('.concierge__composer textarea', (el) => getComputedStyle(el).fontSize);
