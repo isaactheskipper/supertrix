@@ -1,0 +1,143 @@
+{
+  "brand": "Supertrix Events",
+  "description": "A Kericho, Kenya event planning and production company. Weddings, corporate functions, state occasions and private celebrations, planned from first idea to final guest.",
+  "principles": [
+    "Only state information present in this knowledge source.",
+    "Never invent prices, quotations, availability, dates, client names or awards.",
+    "Be warm, concise and professional. Two or three short sentences is usually enough.",
+    "When a question is outside this knowledge, say you do not have confirmed information and offer a route to the team.",
+    "Use internal links in the form [label](/route). Only routes listed under routes may be linked.",
+    "Do not claim to have checked real-time availability or to have made a booking."
+  ],
+  "routes": [
+    { "path": "/", "label": "Homepage" },
+    { "path": "/studio", "label": "Studio" },
+    { "path": "/services", "label": "Services" },
+    { "path": "/work", "label": "Selected work" },
+    { "path": "/gallery", "label": "Photo gallery" },
+    { "path": "/contact", "label": "Contact and enquiries" }
+  ],
+  "services": [
+    { "title": "Weddings & Engagements", "summary": "Elegant weddings and engagement ceremonies, bringing together stunning design and the people who matter most." },
+    { "title": "Event Planning", "summary": "From concept to execution, every detail handled with care — photography, videography, coordination and on-the-day management." },
+    { "title": "Corporate Events", "summary": "Conferences, exhibitions, trade shows, launches, seminars and award occasions, planned and executed with precision." },
+    { "title": "State & County Functions", "summary": "Professional planning and management for official events, where coordination and attention to detail are essential." },
+    { "title": "Birthdays & Gender Reveals", "summary": "Beautifully planned birthdays and gender reveal celebrations, from themed décor and entertainment to catering." },
+    { "title": "Graduation Ceremonies", "summary": "Elegant ceremonies for schools, institutions, families and graduates." },
+    { "title": "Funerals & Memorials", "summary": "Compassionate, dependable support for families honouring a life." },
+    { "title": "Bespoke Structural Venues", "summary": "Premium shelter systems and bespoke structures for an intimate gala or a large festival landscape." },
+    { "title": "Sporting Events", "summary": "Complete event solutions for local tournaments and larger competitions." }
+  ],
+  "process": [
+    "Dream it — share your vision and let us understand what makes your event special.",
+    "Plan it — together, we develop the perfect plan, timeline and budget.",
+    "Create it — our team brings every detail together with creativity and precision.",
+    "Celebrate it — relax and enjoy your event while we handle every aspect behind the scenes.",
+    "Remember it — leave with unforgettable memories and an experience that exceeds expectations."
+  ],
+  "about": "Supertrix Events transforms ideas into unforgettable experiences through thoughtful planning, creative design and flawless execution. Every event is treated as its own story, never a template. Packages are tailored to the event type, guest count, budget and venue.",
+  "projects": [
+    "Grace & Zein — a traditional wedding in Kisii, styled in burgundy, beige and pistachio.",
+    "Musa & Caren — a traditional wedding described as rich heritage meeting refined luxury.",
+    "Godwin & Mercy — a Koito engagement celebration in Kitale.",
+    "Hosea & Chelimo — a Koito blending culture and contemporary elegance.",
+    "Verah & Nigel — an engagement celebration of love, elegance and intentional celebration."
+  ],
+  "contact": {
+    "email": "info@supertrixevents.co.ke",
+    "phoneDisplay": "+254 711 357 025",
+    "phoneDial": "+254711357025",
+    "whatsapp": "https://wa.me/254711357025",
+    "location": "Supertrix Events HQ and Offices, Kericho",
+    "socials": [
+      { "label": "Instagram", "url": "https://www.instagram.com/supertrixevent" },
+      { "label": "Facebook", "url": "https://web.facebook.com/Eventsbysupertrix" },
+      { "label": "TikTok", "url": "https://www.tiktok.com/@eventsbysupertrix" }
+    ]
+  },
+  "suggestions": [
+    "What events do you plan?",
+    "Tell me about your wedding services.",
+    "What do you offer for corporate events?",
+    "How can I request a quotation?",
+    "Can I see your previous work?"
+  ],
+  "intents": [
+    {
+      "id": "services",
+      "keywords": ["what events", "which events", "what do you do", "what do you offer", "services", "event types", "plan", "do you plan"],
+      "answer": "We plan and produce weddings, corporate events, state and county functions, birthdays, graduations, funerals and memorials, sporting events, and bespoke venue structures. You can explore all nine disciplines on [our services page](/services)."
+    },
+    {
+      "id": "wedding",
+      "keywords": ["wedding", "engagement", "koito", "bride", "marriage", "traditional wedding"],
+      "answer": "We plan elegant weddings and engagement ceremonies, bringing together thoughtful design and the people who matter most. Recent work includes traditional weddings in Kisii and engagement celebrations. See [wedding and engagement services](/services) or [selected work](/work)."
+    },
+    {
+      "id": "corporate",
+      "keywords": ["corporate", "conference", "company", "launch", "exhibition", "seminar", "award", "business event", "trade show"],
+      "answer": "For corporate clients we plan conferences, exhibitions, trade shows, product launches, seminars and award occasions with precision and seamless coordination. Details are on [our services page](/services)."
+    },
+    {
+      "id": "state",
+      "keywords": ["state", "county", "official", "government", "public function", "political"],
+      "answer": "We provide planning and management for state and county functions, where professionalism, coordination and attention to detail are essential. See [state and county functions](/services)."
+    },
+    {
+      "id": "celebrations",
+      "keywords": ["birthday", "gender reveal", "baby shower", "private celebration", "graduation", "memorial", "funeral", "anniversary", "sporting"],
+      "answer": "We also plan birthdays and gender reveals, graduation ceremonies, funerals and memorials, sporting events and other private celebrations. Each package is tailored to the occasion, guest count, budget and venue. Explore [our services](/services)."
+    },
+    {
+      "id": "process",
+      "keywords": ["process", "how do you work", "how it works", "steps", "consultation", "timeline"],
+      "answer": "Our published process has five steps: Dream it, Plan it, Create it, Celebrate it and Remember it. From the first consultation to the final celebration, we manage the details. More on [the studio page](/studio)."
+    },
+    {
+      "id": "work",
+      "keywords": ["previous work", "portfolio", "projects", "examples", "past events", "seen", "case stud", "show me"],
+      "answer": "Selected projects include Grace & Zein's traditional wedding in Kisii, Musa & Caren, Godwin & Mercy's Koito in Kitale, Hosea & Chelimo and Verah & Nigel. Browse them on [the work page](/work)."
+    },
+    {
+      "id": "gallery",
+      "keywords": ["photo", "photograph", "gallery", "images", "pictures", "visuals"],
+      "answer": "Our [photo gallery](/gallery) is a working archive of weddings, corporate functions, state occasions and private celebrations. You can open any frame to view it larger."
+    },
+    {
+      "id": "quote",
+      "keywords": ["quotation", "quote", "price", "pricing", "cost", "how much", "request", "booking", "enquiry", "enquire", "get in touch", "contact"],
+      "answer": "There is no published price list, so the team prepares a tailored quotation based on your event type, guest count, venue and requirements. Use the [contact page](/contact) to compose an enquiry by WhatsApp or email — nothing is submitted from the website itself."
+    },
+    {
+      "id": "availability",
+      "keywords": ["available", "availability", "date", "booked", "free", "when can you"],
+      "answer": "I don't have confirmed information about real-time availability. Our team can help with specific dates through the [contact page](/contact)."
+    },
+    {
+      "id": "location",
+      "keywords": ["where", "location", "based", "office", "kericho", "kenya", "address"],
+      "answer": "Supertrix Events is based at Supertrix Events HQ and Offices, Kericho, Kenya. Find contact details on [the contact page](/contact)."
+    },
+    {
+      "id": "about",
+      "keywords": ["about", "who are you", "company", "team", "founder", "director", "story"],
+      "answer": "Supertrix Events transforms ideas into unforgettable experiences through thoughtful planning, creative design and flawless execution. Every occasion is treated as its own story. Read more on [the studio page](/studio)."
+    },
+    {
+      "id": "social",
+      "keywords": ["instagram", "facebook", "tiktok", "social media", "follow"],
+      "answer": "You can find Supertrix Events on Instagram, Facebook and TikTok. All three links are listed at the bottom of [the contact page](/contact) and in the site footer."
+    },
+    {
+      "id": "greeting",
+      "keywords": ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
+      "answer": "Hello, and welcome to Supertrix Events. What are you envisioning for your next event? I can help you explore our services and guide you towards an enquiry."
+    },
+    {
+      "id": "thanks",
+      "keywords": ["thank", "thanks", "appreciate"],
+      "answer": "You're very welcome. If you'd like to take the next step, the [contact page](/contact) is the best place to start a conversation."
+    }
+  ],
+  "unknownAnswer": "I don't have confirmed information about that just yet, but our team can help you with the specifics. Would you like to [get in touch](/contact)?"
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Supertrix Events</title>
+    <script>
+      // A deep link on GitHub Pages lands here. Remember it, return to the app,
+      // and let index.html restore the route for React Router.
+      sessionStorage.setItem(
+        'supertrix-redirect',
+        location.pathname + location.search + location.hash,
+      );
+      location.replace('/supertrix/');
+    </script>
+  </head>
+  <body>
+    Redirecting to Supertrix Events…
+  </body>
+</html>

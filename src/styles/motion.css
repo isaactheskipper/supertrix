@@ -1,0 +1,81 @@
+/* Progressive enhancement: hidden starting states exist only when JS is ready.
+   If GSAP fails or motion is reduced, every element stays visible. */
+
+.grain {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.js .hero__title .line > span {
+  transform: translate3d(0, 110%, 0);
+}
+.js .hero__image {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.07);
+}
+.js .hero__fade {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+.js .hero__media::after {
+  opacity: 0;
+}
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+.js .reveal-image {
+  clip-path: inset(0 0 100% 0);
+}
+.js .manifesto__statement .word:not(em) {
+  color: rgba(13, 13, 12, 0.4);
+}
+
+/* Hover micro-interactions are CSS so they stay available under reduced motion. */
+.cap-row__link,
+.journal__row,
+.work-card__link,
+.project-item,
+.gallery__button,
+.pill,
+.text-link,
+.nav__link,
+.filter,
+.lightbox__close,
+.lightbox__nav,
+.site-footer__col a,
+.contact-detail__value a {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    opacity: 0.03;
+  }
+  .manifesto__statement .word {
+    color: var(--ink) !important;
+  }
+  .chapter {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  /* The phone hero stays a normal, static two-part composition. */
+  .hero__copy {
+    position: static !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero__media {
+    height: 56svh !important;
+    min-height: 340px !important;
+  }
+  .hero__image {
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

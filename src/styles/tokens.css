@@ -1,0 +1,60 @@
+/* Editorial luxury design tokens — independent visual identity for this experiment. */
+:root {
+  /* Ink / paper */
+  --ink: #0d0d0c;
+  --ink-2: #161614;
+  --ink-3: #201f1c;
+  --ivory: #f4f0e7;
+  --paper: #eae4d8;
+  --paper-2: #ded6c6;
+
+  /* Quiet tones */
+  --stone: #9b968b;
+  --stone-dark: #6d695f;
+  --muted-ink: rgba(244, 240, 231, 0.62);
+  --muted-paper: rgba(13, 13, 12, 0.6);
+
+  /* The single accent, used sparingly */
+  --champagne: #c8ab7e;
+  --champagne-soft: #ddc59d;
+  --burgundy: #6f2739;
+
+  /* Hairlines */
+  --line-dark: rgba(244, 240, 231, 0.16);
+  --line-dark-strong: rgba(244, 240, 231, 0.3);
+  --line-light: rgba(13, 13, 12, 0.16);
+  --line-light-strong: rgba(13, 13, 12, 0.32);
+
+  /* Type */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid scale */
+  --display: clamp(3.6rem, 9.4vw, 9.5rem);
+  --display-2: clamp(2.6rem, 6.2vw, 6.5rem);
+  --h2: clamp(2.1rem, 4.6vw, 4.6rem);
+  --h3: clamp(1.5rem, 2.2vw, 2.4rem);
+  --lede: clamp(1.06rem, 1.35vw, 1.35rem);
+  --body: clamp(0.98rem, 1.05vw, 1.1rem);
+  --label: 0.69rem;
+
+  /* Space */
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --wrap: 1600px;
+  --section-y: clamp(88px, 12vw, 190px);
+
+  /* Radii — one system for every bordered surface */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 220ms;
+  --dur: 520ms;
+  --dur-slow: 900ms;
+}
