@@ -264,4 +264,6 @@ export const serviceDetails: ServiceDetail[] = [
 export const serviceBySlug = (slug?: string) => serviceDetails.find((item) => item.slug === slug);
 
 export const serviceSlugForTitle = (title: string) =>
-  serviceDetails.find((item) => item.title === title)?.slug ?? '';
+  serviceDetails.find(
+    (item) => item.title === title || item.interest === title || item.title.startsWith(title),
+  )?.slug ?? '';

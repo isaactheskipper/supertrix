@@ -26,7 +26,9 @@ results.internalLinks = [...new Set(links)];
 await page.evaluate(() => document.getElementById('capabilities')?.scrollIntoView());
 await new Promise((r) => setTimeout(r, 500));
 await page.evaluate(() => document.querySelector('.cap-row__link')?.click());
-await new Promise((r) => setTimeout(r, 900));
+await page.waitForSelector('.service-cta a', { timeout: 15000 });
+await page.evaluate(() => document.querySelector('.service-cta a')?.click());
+await page.waitForSelector('#event-type', { timeout: 15000 });
 results.serviceLink = {
   path: page.url().replace(BASE, ''),
   selectedType: await page.$eval('#event-type', (el) => el.value),

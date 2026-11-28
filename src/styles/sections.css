@@ -1123,6 +1123,72 @@
   .hero__vertical {
     display: none;
   }
+
+  /* --- Five steps: phone-only stacked sticky storytelling --- */
+  .story__stage {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .chapter {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(16px, 3vh, 28px);
+    min-height: 100svh;
+    padding-block: 96px 36px;
+    background: var(--ink);
+    border-top: 1px solid var(--line-dark);
+  }
+  .chapter:nth-child(2) { z-index: 2; }
+  .chapter:nth-child(3) { z-index: 3; }
+  .chapter:nth-child(4) { z-index: 4; }
+  .chapter:nth-child(5) { z-index: 5; }
+  .chapter__media {
+    width: 100%;
+    height: clamp(200px, 34svh, 320px);
+    grid-row: auto;
+  }
+  .chapter__number {
+    font-size: 3.2rem;
+    margin-bottom: 8px;
+  }
+  .chapter.is-active .chapter__number {
+    color: var(--champagne-soft);
+  }
+  .chapter__verb {
+    font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+    margin-bottom: 12px;
+  }
+  .chapter__copy {
+    font-size: 14px;
+  }
+  .chapter__rule {
+    margin-top: 20px;
+    background: rgba(200, 171, 126, 0.8);
+  }
+
+  /* --- Homepage archive: full-width photographic tiles --- */
+  .gallery__wall {
+    columns: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .gallery__item {
+    margin: 0;
+  }
+  .gallery__button {
+    aspect-ratio: auto;
+  }
+  .gallery__button img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
   .manifesto__lower,
   .work__grid,
   .project-list {
@@ -1430,6 +1496,15 @@
 
 @media (max-width: 620px) {
   .service-hero__figure {
+    aspect-ratio: 4 / 5;
+  }
+  /* Immersive, full-width service photographs on phones. */
+  .service-gallery__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .service-gallery__item {
+    margin: 0;
     aspect-ratio: 4 / 5;
   }
   .service-offerings__head {

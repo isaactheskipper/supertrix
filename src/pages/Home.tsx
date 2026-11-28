@@ -136,6 +136,55 @@ export default function Home() {
             );
         });
       });
+
+      // Phones: the five steps stack as sticky editorial panels. Each step
+      // reveals its copy, drifts its photograph and becomes the active marker.
+      mm.add('(max-width: 620px) and (prefers-reduced-motion: no-preference)', () => {
+        const scenes = gsap.utils.toArray<HTMLElement>('.chapter', scope);
+        scenes.forEach((scene) => {
+          const text = scene.querySelectorAll<HTMLElement>('.chapter__text > *');
+          const image = scene.querySelector<HTMLElement>('.chapter__media img');
+
+          if (text.length) {
+            gsap.fromTo(
+              text,
+              { autoAlpha: 0, y: 24 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: scene, start: 'top 65%', once: true },
+              },
+            );
+          }
+          if (image) {
+            gsap.fromTo(
+              image,
+              { scale: 1.08 },
+              {
+                scale: 1,
+                ease: 'none',
+                scrollTrigger: { trigger: scene, start: 'top bottom', end: 'top 20%', scrub: true },
+              },
+            );
+          }
+          ScrollTrigger.create({
+            trigger: scene,
+            start: 'top 55%',
+            end: 'bottom 55%',
+            onEnter: () => {
+              scenes.forEach((item) => item.classList.remove('is-active'));
+              scene.classList.add('is-active');
+            },
+            onEnterBack: () => {
+              scenes.forEach((item) => item.classList.remove('is-active'));
+              scene.classList.add('is-active');
+            },
+          });
+        });
+      });
     }, scope);
 
     return () => ctx.revert();
