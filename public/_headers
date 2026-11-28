@@ -1,0 +1,14 @@
+/
+  Cache-Control: no-store
+/studio
+  Cache-Control: no-store
+/services
+  Cache-Control: no-store
+/work
+  Cache-Control: no-store
+/gallery
+  Cache-Control: no-store
+/contact
+  Cache-Control: no-store
+/services/*
+  Cache-Control: no-store
