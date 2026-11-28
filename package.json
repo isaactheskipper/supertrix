@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.mjs",
     "dev:vite": "vite --host 0.0.0.0 --port 5173",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/postbuild.mjs",
     "preview": "node server.mjs --production",
     "typecheck": "tsc -b --noEmit"
   },
