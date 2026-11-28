@@ -90,6 +90,7 @@ push to `main` (`VITE_BASE_PATH=/supertrix/`). Cloudflare Pages builds at the ro
 and `404.html` for the GitHub Pages variant.
 
 GitHub Pages and Cloudflare Pages cannot run `server.mjs`. The Pages build therefore uses the same verified knowledge
-source locally for honest "quick answers" (`VITE_STATIC_CHAT=true` in the workflow). To restore
-live AI on a static host, deploy `server.mjs` to a Node-compatible provider and set
-`VITE_CHAT_API_BASE` to that service's URL. No API key is ever placed in the frontend or workflow.
+source locally for honest "quick answers" (`VITE_STATIC_CHAT=true` in the workflow, and auto-detected
+from Cloudflare's `CF_PAGES` build variable). To restore live AI on a static host, deploy `server.mjs`
+to a Node-compatible provider and set `VITE_CHAT_API_BASE` to that service's URL. No API key is ever
+placed in the frontend or workflow.
