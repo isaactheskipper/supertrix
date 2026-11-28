@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { gallery } from '../data/site';
+import { gsap, prefersReduced } from '../lib/motion';
 import { ArrowLeft, ArrowRight, CloseIcon } from './Icons';
 
 const categories = ['All', ...Array.from(new Set(gallery.map((item) => item.category)))];
@@ -10,6 +11,7 @@ type Props = { id?: string; limit?: number };
 export function GalleryWall({ id = 'gallery', limit }: Props) {
   const [filter, setFilter] = useState('All');
   const [index, setIndex] = useState<number | null>(null);
+  const scope = useRef<HTMLElement>(null);
 
   const items = useMemo(() => {
     const filtered = filter === 'All' ? gallery : gallery.filter((item) => item.category === filter);
@@ -17,6 +19,30 @@ export function GalleryWall({ id = 'gallery', limit }: Props) {
   }, [filter, limit]);
 
   useEffect(() => setIndex(null), [filter]);
+
+  // Reveals are bound to the current tiles. A category change replaces the
+  // tiles, so the shared one-time page reveal cannot cover them — rebind here.
+  useLayoutEffect(() => {
+    const root = scope.current;
+    if (!root || prefersReduced()) return;
+    const tiles = gsap.utils.toArray<HTMLElement>(root.querySelectorAll('.gallery__item'));
+    if (!tiles.length) return;
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        tiles,
+        { clipPath: 'inset(0 0 100% 0)' },
+        {
+          clipPath: 'inset(0 0 0% 0)',
+          duration: 0.5,
+          stagger: 0.04,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        },
+      );
+    }, root);
+    return () => context.revert();
+  }, [filter, items.length]);
 
   useEffect(() => {
     if (index === null) return;
@@ -37,7 +63,7 @@ export function GalleryWall({ id = 'gallery', limit }: Props) {
   const current = index === null ? null : items[index];
 
   return (
-    <section className="gallery on-light" id={id} aria-labelledby={`${id}-title`}>
+    <section className="gallery on-light" id={id} ref={scope} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="gallery__head">
           <div>
@@ -64,7 +90,7 @@ export function GalleryWall({ id = 'gallery', limit }: Props) {
         {items.length ? (
           <div className="gallery__wall">
             {items.map((item, itemIndex) => (
-              <figure className="gallery__item reveal-image" key={item.src}>
+              <figure className="gallery__item" key={item.src}>
                 <button
                   className="gallery__button"
                   type="button"
