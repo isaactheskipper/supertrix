@@ -11,6 +11,7 @@ import Services from './pages/Services';
 import Work from './pages/Work';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
+import ServiceDetail from './pages/ServiceDetail';
 import NotFound from './pages/NotFound';
 
 function RouteEffects() {
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/studio" element={<Studio />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/work" element={<Work />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />

@@ -337,6 +337,10 @@
   .concierge__history {
     padding: 14px;
   }
+  /* 16px prevents iOS Safari from zooming the viewport on focus. */
+  .concierge__composer textarea {
+    font-size: 16px;
+  }
   .concierge__message {
     max-width: 92%;
   }

@@ -8,7 +8,8 @@ the public website at <https://supertrixevents.co.ke/>. No clients, awards, stat
 testimonials have been invented. The event photographs are the company's own public images,
 converted to optimised WebP assets in `public/images`.
 
-**Live site:** <https://isaactheskipper.github.io/supertrix/>
+**Live site:** <https://supertrix.pages.dev> (Cloudflare Pages, root deployment).  
+The GitHub Pages workflow also builds the same source at `/supertrix/` using `VITE_BASE_PATH`.
 
 ## Run it
 
@@ -83,11 +84,12 @@ sent to the browser.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`.
-Production builds use the `/supertrix/` Vite base path, and `public/404.html` plus a small script
-in `index.html` restore deep links so React Router refreshes and direct URLs work.
+`.github/workflows/deploy.yml` builds and publishes the subpath variant to GitHub Pages on every
+push to `main` (`VITE_BASE_PATH=/supertrix/`). Cloudflare Pages builds at the root with the default
+`/` base and uses `public/_redirects` for SPA fallback. Post-build only emits subpath route files
+and `404.html` for the GitHub Pages variant.
 
-GitHub Pages cannot run `server.mjs`. The Pages build therefore uses the same verified knowledge
+GitHub Pages and Cloudflare Pages cannot run `server.mjs`. The Pages build therefore uses the same verified knowledge
 source locally for honest "quick answers" (`VITE_STATIC_CHAT=true` in the workflow). To restore
 live AI on a static host, deploy `server.mjs` to a Node-compatible provider and set
 `VITE_CHAT_API_BASE` to that service's URL. No API key is ever placed in the frontend or workflow.

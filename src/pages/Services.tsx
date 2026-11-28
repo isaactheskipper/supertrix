@@ -28,7 +28,7 @@ export default function Services() {
             Built around <em>your day.</em>
           </>
         }
-        description="Packages are customised to the event type, guest count, budget and venue. Select a discipline to tell us what you have in mind."
+        description="Packages are customised to the event type, guest count, budget and venue. Select a discipline to read its full service detail and photographs."
       />
 
       <section className="studio-lead on-light" aria-labelledby="services-detail-title">

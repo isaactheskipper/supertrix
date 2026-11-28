@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { services } from '../data/site';
+import { serviceSlugForTitle } from '../data/serviceDetails';
 import { ArrowUpRight } from './Icons';
 
 type Props = {
@@ -34,7 +35,7 @@ export function Capabilities({ id = 'capabilities', eyebrow = 'What we do', titl
               <li className="cap-row reveal" key={service.index}>
                 <Link
                   className="cap-row__link"
-                  to={`/contact?interest=${encodeURIComponent(service.title)}`}
+                  to={`/services/${serviceSlugForTitle(service.title)}`}
                   id={`service-${service.index}`}
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
